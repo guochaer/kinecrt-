@@ -1,0 +1,29 @@
+{
+    "network": {
+        "target_ip": "127.0.0.1",       
+        "target_port": 5001,            
+        "show_window": true,            
+        "enable_log": true,
+        "debug_print_area": true              
+    },
+    "crop_settings": {
+        "x_start": 400,                 
+        "y_start": 200,                 
+        "crop_width": 1000,             
+        "crop_height": 700,             
+        "target_resolution_w": 1920,    
+        "target_resolution_h": 1080     
+    },
+    "interaction": {
+        "static_area_base": 45,         
+        "area_tolerance": 0.25,        
+        "move_threshold": 4.0,          
+        "static_confirm_sec": 0.5,      
+        "heartbeat_sec": 2.0 ,
+        "reconnect_interval": 30.0          
+    },
+    "scanning": {
+        "active_scan_fps": 15,          
+        "idle_scan_fps": 2              
+    }
+}

@@ -1,0 +1,33 @@
+本文档为kinect转发程序的配置文件参数说明文档
+
+config.json——是该转发程序的配置文件
+
+{
+    "network": {
+        "target_ip": "127.0.0.1",       // 虚幻引擎接收端的IP地址
+        "target_port": 5001,            // 虚幻引擎接收端的UDP端口
+        "show_window": true,            // 是否显示OpenCV调试窗口 
+        "enable_log": true ,              // 是否记录tracking.log日志   
+        "debug_print_area": true        // 是否打印点的面积信息
+    },
+    "crop_settings": {
+        "x_start": 400,                 // 裁剪区域左上角在原始1080p画面中的X坐标
+        "y_start": 200,                 // 裁剪区域左上角在原始1080p画面中的Y坐标
+        "crop_width": 1000,             // 裁剪区域的宽度
+        "crop_height": 700,             // 裁剪区域的高度
+        "target_resolution_w": 1920,    // 映射到虚幻引擎的总宽度 (影响0点偏移后的缩放)
+        "target_resolution_h": 1080     // 映射到虚幻引擎的总高度
+    },
+    "interaction": {
+        "static_area_base": 45,         // 像素点数 
+        "area_tolerance": 0.25,         // 面积波动容差 (0.25代表±25%范围内视为面积匹配)
+        "move_threshold": 4.0,          // 移动的像素位移阈值 
+        "static_confirm_sec": 0.5,      // 放下确认时间 (秒)，连续稳定这么久才发送“停止”状态
+        "heartbeat_sec": 2.0 ,           // 无变化时的心跳发送间隔 (秒)
+        "reconnect_interval": 30.0   //定时检测时间（秒）
+    },
+    "scanning": {
+        "active_scan_fps": 15,          // 移动时侦听频率
+        "idle_scan_fps": 2              // 画面完全静止时的侦听频率 
+    }
+}
